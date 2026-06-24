@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using dotnet_entry_assessment;
+using System.Collections.Generic;
+using System.Diagnostics;
 
 internal class Program
 {
@@ -49,9 +51,48 @@ internal class Program
         Console.ReadKey();
     }
 
+    public static void AddTask(List <TaskItem> taskList) {
+        String taskName;
+        String input;
+        DateTime deadLine;
+        Console.WriteLine("Введите название задачи");
+        taskName = Console.ReadLine();
+        do
+        {
+            Console.WriteLine("Введите срок задачи в формате ДДММГГ");
+            input = Console.ReadLine();
+        }
+        while (DateTime.TryParse(input, out deadLine));
+        taskList.Add(new TaskItem(taskName, deadLine));
+
+    }
+    public static void FinishTask(List<TaskItem> taskList) {
+        Console.WriteLine("Введите название задачи, которую хотите завершить:");
+        String input = Console.ReadLine();
+        var finishedTask = taskList.FirstOrDefault(x => x.Name == input);
+        if (finishedTask is null)
+        {
+            Console.WriteLine("Нет задачи с таким названием");
+            return;
+        }
+        finishedTask.Status = Status.Done;
+    }
+    public static void ShowAllTask(List<TaskItem> taskList)
+    {
+        Console.WriteLine("Список задачь ниже (Название задачи, статус, дедлайн)");
+        foreach (var task in taskList)
+        {
+            Console.WriteLine("Название задачи: {0}, Статус: {1}, Дедлайн: {2}",task.Name,task.Status,task.Deadline);
+        }
+        Console.ReadKey();
+    }
+    public static void ShowExpiredTaskTask() { }
+    public static void SaveTasksToJson() { }
+
+
     private static void Main(string[] args)
     {
-
+        List<TaskItem> taskList = [];
         while (true)
         {
             Console.WriteLine("Введите режим, который хотите выбрать:");
@@ -69,19 +110,19 @@ internal class Program
                     ConsoleStatistic();
                     break;
                 case "1":
-                    ConsoleStatistic();
+                    AddTask(taskList);
                     break;
                 case "2":
-                    ConsoleStatistic();
+                    FinishTask(taskList);
                     break;
                 case "3":
-                    ConsoleStatistic();
+                    ShowAllTask(taskList);
                     break;
                 case "4":
-                    ConsoleStatistic();
+                    ShowExpiredTaskTask();
                     break;
                 case "5":
-                    ConsoleStatistic();
+                    SaveTasksToJson();
                     break;
                 case "6":
                     return;

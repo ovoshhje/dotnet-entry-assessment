@@ -13,9 +13,18 @@ namespace dotnet_entry_assessment
     }
     public class TaskItem
     {
-        Guid id;
-        string Name;
-        Status Status;
-        DateTime Deadline;
+        public TaskItem(String name, DateTime deadLine)
+        {
+            id = new Guid();
+            Name = name;
+            Status = Status.New;
+            deadLine = deadLine;
+        }
+        public Guid id;
+        public String Name;
+        public Status Status;
+        public DateTime Deadline;
     }
+
 }
+
