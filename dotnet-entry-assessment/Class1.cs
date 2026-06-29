@@ -8,22 +8,22 @@ namespace dotnet_entry_assessment
 {
     public enum Status
         { 
-    New,
+        New,
         Done
     }
     public class TaskItem
     {
         public TaskItem(String name, DateTime deadLine)
         {
-            id = new Guid();
+            id = Guid.NewGuid();
             Name = name;
             Status = Status.New;
             deadLine = deadLine;
         }
-        public Guid id;
-        public String Name;
-        public Status Status;
-        public DateTime Deadline;
+        public Guid id { get; set; }
+        public String Name { get; set; }
+        public Status Status { get; set; }
+        public DateTime Deadline { get; set; }
     }
 
 }

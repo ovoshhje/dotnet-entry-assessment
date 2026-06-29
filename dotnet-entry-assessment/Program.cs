@@ -1,6 +1,9 @@
 ﻿using dotnet_entry_assessment;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Unicode;
 
 internal class Program
 {
@@ -86,13 +89,34 @@ internal class Program
         }
         Console.ReadKey();
     }
-    public static void ShowExpiredTaskTask() { }
-    public static void SaveTasksToJson() { }
+    public static void ShowExpiredTaskTask(List<TaskItem> taskList) {
+        Console.WriteLine("Список просроченных задачь ниже (Название задачи, статус, дедлайн)");
+        foreach (var task in taskList)
+        {
+            if (task.Deadline <= DateTime.UtcNow)
+            Console.WriteLine("Название задачи: {0}, Статус: {1}, Дедлайн: {2}", task.Name, task.Status, task.Deadline);
+        }
+        Console.ReadKey();
+    }
+    public static void SaveTasksToJson(List<TaskItem> taskList) {
+
+        string extPath = "C:\\taskList\\";
+        var options = new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            IncludeFields = true,
+            Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
+        };
+        File.WriteAllText(Path.Combine(extPath, "tasks.json"), JsonSerializer.Serialize(taskList, options));
+        Console.WriteLine("Задачи успешно экспортированы в файл");
+    }
 
 
     private static void Main(string[] args)
     {
-        List<TaskItem> taskList = [];
+        string path = "C:\\taskList\\tasks.json";
+        var json = File.ReadAllText(path);
+        List<TaskItem>? taskList = JsonSerializer.Deserialize<List<TaskItem>>(json);
         while (true)
         {
             Console.WriteLine("Введите режим, который хотите выбрать:");
@@ -119,10 +143,10 @@ internal class Program
                     ShowAllTask(taskList);
                     break;
                 case "4":
-                    ShowExpiredTaskTask();
+                    ShowExpiredTaskTask(taskList);
                     break;
                 case "5":
-                    SaveTasksToJson();
+                    SaveTasksToJson(taskList);
                     break;
                 case "6":
                     return;
